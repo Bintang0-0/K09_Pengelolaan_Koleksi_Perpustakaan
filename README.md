@@ -1,2 +1,0 @@
-# K09_Pengelolaan_Koleksi_Perpustakaan
-Sistem pengelolaan koleksi untuk perpustakaan
