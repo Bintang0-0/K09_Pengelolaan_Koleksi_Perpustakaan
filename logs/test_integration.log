@@ -1,0 +1,28 @@
+=== Test Integrasi K09 (M1/M2/S + menu data) ===
+[PASS] e2e load 30
+[PASS] e2e konteks VALID 30
+[PASS] e2e hitung skor 30
+[PASS] e2e ranking 30
+[PASS] e2e urutan S menurun
+[PASS] e2e S=0.50*M1+0.50*M2 untuk semua
+[PASS] e2e agregat M1/M2 konsisten
+[PASS] e2e semua skor 0-100
+[PASS] tampil komponen memuat header
+[PASS] tampil komponen memuat record
+[PASS] tampil alasan non-VALID
+
+=== Skor Komponen (VALID, urutan ranking) ===
+(tidak ada record VALID)
+
+=== Record Tidak Masuk Ranking ===
+Ringkasan: DATA_INCOMPLETE=0, INVALID=0
+(tidak ada record non-VALID)
+[PASS] list kosong: komponen aman
+[PASS] list kosong: exclude aman
+[PASS] non-VALID difilter dari ranking
+[PASS] alasan incomplete tersimpan
+[PASS] alasan invalid tersimpan
+[PASS] skor non-VALID nol
+[PASS] skor lama dihapus saat status berubah
+[PASS] ranking kosong setelah semua non-VALID
+=== RESULT: 19 passed, 0 failed ===

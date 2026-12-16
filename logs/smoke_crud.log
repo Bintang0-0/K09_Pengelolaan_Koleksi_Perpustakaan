@@ -1,0 +1,79 @@
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari by ID (linear/pointer)
+7. Simpan CSV
+8. Hitung jumlah node
+0. Keluar
+Pilih: Path CSV [default data/dataset_synthetic.csv]: Load selesai. Baris data: 30, dimuat: 30, gagal/skip: 0
+Jumlah node di linked list: 30
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari by ID (linear/pointer)
+7. Simpan CSV
+8. Hitung jumlah node
+0. Keluar
+Pilih: Jumlah node: 30
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari by ID (linear/pointer)
+7. Simpan CSV
+8. Hitung jumlah node
+0. Keluar
+Pilih: Masukkan ID: Ditemukan (pointer node): 0x5ead3b2cb120
+ID: K09-005
+Judul: Lainnya Catatan Umum Vol 5
+Kategori: Lainnya
+Tahun: 2010 | Eksemplar: 4 | Kondisi: 3
+Freq: 39 | Tren%: 6.5 | Kebutuhan: 3
+Status: VALID
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari by ID (linear/pointer)
+7. Simpan CSV
+8. Hitung jumlah node
+0. Keluar
+Pilih: ID yang akan dihapus: Terhapus: K09-001 - Majalah Arsip Awal Vol 1. Sisa node: 29
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari by ID (linear/pointer)
+7. Simpan CSV
+8. Hitung jumlah node
+0. Keluar
+Pilih: Jumlah node: 29
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari by ID (linear/pointer)
+7. Simpan CSV
+8. Hitung jumlah node
+0. Keluar
+Pilih: Selesai. List dibersihkan.

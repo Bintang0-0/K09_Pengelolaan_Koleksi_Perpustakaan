@@ -1,0 +1,34 @@
+=== Test Sorting, Searching, Call Stack (K09) ===
+[PASS] benefit min
+[PASS] benefit mid
+[PASS] benefit max
+[PASS] cost min-value gets 100
+[PASS] cost max-value gets 0
+[PASS] benefit zero range = 50
+[PASS] cost zero range = 50
+[PASS] level 0
+[PASS] level 4
+[PASS] kategori referensi
+[PASS] kategori tidak dikenal = 0
+[PASS] sort empty
+[PASS] sort one element
+[PASS] sort reversed input
+[PASS] tie: M1 descending
+[PASS] tie: ID ascending
+[PASS] ranking empty list
+[PASS] ranking filters non-VALID
+[PASS] linear search id found
+[PASS] linear search id missing
+[PASS] linear search kategori found
+[PASS] linear search kategori missing
+[PASS] linear search judul ignore case
+[PASS] linear search judul missing
+[PASS] rankingLebihBaik S desc
+[PASS] ctx one valid
+[PASS] ctx zero range
+[PASS] hitungSemuaSkor count
+[PASS] call stack hitungS sets skor
+[PASS] zero range indicator = 50
+[PASS] load 30 for ranking
+[PASS] ranking 30 valid sorted
+=== RESULT: 32 passed, 0 failed ===

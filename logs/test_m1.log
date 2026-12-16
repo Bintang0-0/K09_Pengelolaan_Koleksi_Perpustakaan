@@ -1,0 +1,42 @@
+=== Test M1 K09 (Koleksi) ===
+[PASS] kebaruan BENEFIT min
+[PASS] kebaruan BENEFIT tengah
+[PASS] kebaruan BENEFIT max
+[PASS] kelangkaan COST min(eksemplar sedikit=prioritas tinggi)
+[PASS] kelangkaan COST tengah
+[PASS] kelangkaan COST max(eksemplar banyak=prioritas rendah)
+[PASS] kondisi fisik level 0
+[PASS] kondisi fisik level 2 tengah
+[PASS] kondisi fisik level 4 max
+[PASS] kategori Buku teks=80
+[PASS] kategori Referensi=100
+[PASS] kategori Fiksi=40
+[PASS] kategori Majalah=30
+[PASS] kategori Lainnya=20
+[PASS] kategori tak dikenal=0 (bukan default diam-diam, dicegah validasi)
+[PASS] BENEFIT max==min => 50
+[PASS] COST max==min => 50
+[PASS] manual T1 skorKategori=100
+[PASS] manual T1 skorKebaruan=100
+[PASS] manual T1 skorKelangkaan=100
+[PASS] manual T1 skorKondisi=100
+[PASS] manual T1 M1=100
+[PASS] manual T2 skorKategori=30
+[PASS] manual T2 skorKebaruan=0
+[PASS] manual T2 skorKelangkaan=0
+[PASS] manual T2 skorKondisi=0
+[PASS] manual T2 M1=15
+[PASS] manual T3 skorKategori=80
+[PASS] manual T3 skorKebaruan=50
+[PASS] manual T3 skorKelangkaan=50
+[PASS] manual T3 skorKondisi=50
+[PASS] manual T3 M1=65
+[PASS] bobot M1 total 100%
+[PASS] DATA_INCOMPLETE tidak masuk konteks (validCount=0)
+[PASS] DATA_INCOMPLETE tidak dihitung
+[PASS] skor M1 tetap 0 (tidak dipakai ranking)
+[PASS] kategori tak dikenal INVALID tidak dihitung
+[PASS] ctx tahun max==min terdeteksi
+[PASS] rentang nol tahun => skor kebaruan 50 untuk R1
+[PASS] rentang nol tahun => skor kebaruan 50 untuk R2
+=== RESULT: 40 passed, 0 failed ===

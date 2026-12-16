@@ -1,0 +1,54 @@
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+0. Keluar
+Pilih: Path CSV [default data/dataset_synthetic.csv]: Load selesai. Baris data: 30, dimuat: 30, gagal/skip: 0
+Jumlah node di linked list: 30
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+0. Keluar
+Pilih: 
+=== Ranking Prioritas (Selection Sort manual) ===
+No  ID        Judul                       M1       M2       S        
+----------------------------------------------------------------------
+1   K09-002   Ensiklopedia Rujukan Mu...  85.00    100.00   92.50    
+2   K09-003   Buku Teks Inti Vol 3        78.02    61.72    69.87    
+3   K09-006   Ensiklopedia Sains Vol 6    92.97    39.86    66.41    
+4   K09-013   Algoritma Numerik Vol 13    71.44    49.68    60.56    
+5   K09-023   Rekayasa Perangkat Luna...  74.08    44.06    59.07    
+6   K09-027   Basis Data Vol 27           72.71    45.38    59.05    
+7   K09-018   Ensiklopedia Sains Vol 18   76.94    35.49    56.22    
+8   K09-021   Lautan Pagi Vol 21          63.43    45.83    54.63    
+9   K09-024   Sistem Operasi Vol 24       61.02    44.31    52.66    
+10  K09-019   Hutan Kata Vol 19           58.99    45.66    52.32    
+Total VALID: 30 (tampil 10)
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+0. Keluar
+Pilih: Selesai. List dibersihkan.

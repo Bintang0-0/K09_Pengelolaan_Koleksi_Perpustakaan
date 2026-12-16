@@ -1,0 +1,57 @@
+=== Test Linked List CRUD (K09) ===
+[PASS] empty: head null
+[PASS] empty: count 0
+[PASS] empty: find null
+[PASS] empty: delete fail
+[PASS] empty: update fail
+[PASS] one: count 1
+[PASS] one: find exists
+[PASS] one: find missing
+[PASS] many: count 4
+[PASS] many: head is front insert
+[PASS] many: find middle
+[PASS] many: idExists duplicate check
+[PASS] duplicate: idExists true
+[PASS] update: existing
+[PASS] update: value changed
+[PASS] update: missing
+[PASS] delete middle: ok
+[PASS] delete middle: returned correct
+[PASS] delete middle: gone
+[PASS] delete middle: count 3
+[PASS] delete head: ok
+[PASS] delete head: new head is K09-002
+[PASS] delete head: count 2
+[PASS] delete tail: ok
+[PASS] delete tail: count 1
+[PASS] delete tail: remaining is K09-002
+[PASS] delete missing: fail
+[PASS] delete last: ok
+[PASS] after delete all: head null
+[PASS] after delete all: count 0
+Load report: total=30 loaded=30 failed=0
+[PASS] load csv: 30 rows
+[PASS] load csv: 30 loaded
+[PASS] load csv: 0 failed
+[PASS] load csv: count 30
+[PASS] load csv: find K09-001
+[PASS] load csv: find K09-030
+[PASS] load csv: missing
+Reload-no-clear report: total=30 loaded=0 failed=30
+[PASS] reload dup: 0 loaded
+[PASS] reload dup: 30 failed as dup
+[PASS] reload dup: count still 30
+Bad-CSV report: total=3 loaded=2 failed=1
+Baris 3: GAGAL parse (jumlah kolom tidak sesuai (diharapkan 10 atau 12, dapat 2)) - record di-skip
+[PASS] bad csv: total rows 3
+[PASS] bad csv: loaded 2 (good ones)
+[PASS] bad csv: failed 1 (bad line)
+[PASS] bad csv: count 2
+[PASS] bad csv: has K09-900
+[PASS] bad csv: has K09-901
+[PASS] save: ok
+[PASS] reload saved: 30 loaded
+[PASS] reload saved: count 30
+[PASS] clear: dataHead null
+[PASS] clear: badHead null
+=== RESULT: 51 passed, 0 failed ===

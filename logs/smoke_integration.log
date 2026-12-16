@@ -1,0 +1,168 @@
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: Input tidak valid. Masukkan angka.
+Pilih: Pilihan tidak dikenal.
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: Path CSV [default data/dataset_synthetic.csv]: Load selesai. Baris data: 30, dimuat: 30, gagal/skip: 0
+Jumlah node di linked list: 30
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: 
+=== Ranking Prioritas (Selection Sort manual) ===
+No  ID        Judul                       M1       M2       S        
+----------------------------------------------------------------------
+1   K09-002   Ensiklopedia Rujukan Mu...  85.00    100.00   92.50    
+2   K09-003   Buku Teks Inti Vol 3        78.02    61.72    69.87    
+3   K09-006   Ensiklopedia Sains Vol 6    92.97    39.86    66.41    
+4   K09-013   Algoritma Numerik Vol 13    71.44    49.68    60.56    
+5   K09-023   Rekayasa Perangkat Luna...  74.08    44.06    59.07    
+6   K09-027   Basis Data Vol 27           72.71    45.38    59.05    
+7   K09-018   Ensiklopedia Sains Vol 18   76.94    35.49    56.22    
+8   K09-021   Lautan Pagi Vol 21          63.43    45.83    54.63    
+9   K09-024   Sistem Operasi Vol 24       61.02    44.31    52.66    
+10  K09-019   Hutan Kata Vol 19           58.99    45.66    52.32    
+Total VALID: 30 (tampil 10)
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: 
+=== Skor Komponen (VALID, urutan ranking) ===
+ID        Kategori Kebaruan Langka   Kondisi  Frek     Tren     Kebutuh  M1       M2       S        
+--------------------------------------------------------------------------------------------------------------
+K09-002   100.00   100.00   0.00     100.00   100.00   100.00   100.00   85.00    100.00   92.50    
+K09-003   80.00    86.11    63.64    75.00    53.33    66.83    75.00    78.02    61.72    69.87    
+K09-006   100.00   97.22    81.82    75.00    42.22    12.50    75.00    92.97    39.86    66.41    
+K09-013   80.00    58.33    81.82    50.00    46.67    37.83    75.00    71.44    49.68    60.56    
+K09-023   80.00    52.78    81.82    75.00    41.11    45.00    50.00    74.08    44.06    59.07    
+K09-027   80.00    52.78    72.73    75.00    46.67    40.17    50.00    72.71    45.38    59.05    
+K09-018   100.00   22.22    100.00   50.00    28.89    36.83    50.00    76.94    35.49    56.22    
+K09-021   40.00    94.44    63.64    100.00   35.56    60.17    50.00    63.43    45.83    54.63    
+K09-024   80.00    25.00    81.82    25.00    41.11    29.17    75.00    61.02    44.31    52.66    
+K09-019   40.00    72.22    63.64    100.00   41.11    50.33    50.00    58.99    45.66    52.32    
+K09-012   40.00    94.44    45.45    100.00   37.78    46.17    25.00    60.71    37.74    49.22    
+K09-011   40.00    58.33    54.55    50.00    44.44    55.67    50.00    47.35    48.92    48.14    
+K09-010   30.00    88.89    45.45    100.00   35.56    54.33    25.00    54.60    39.08    46.84    
+K09-005   20.00    55.56    72.73    75.00    43.33    44.17    75.00    43.27    49.92    46.59    
+K09-016   40.00    63.89    36.36    50.00    38.89    42.17    75.00    45.73    47.09    46.41    
+K09-014   40.00    80.56    45.45    100.00   31.11    38.50    25.00    57.93    32.11    45.02    
+K09-022   30.00    83.33    63.64    75.00    34.44    40.00    25.00    52.46    34.22    43.34    
+K09-004   40.00    16.67    72.73    0.00     47.78    32.33    75.00    34.24    48.59    41.42    
+K09-008   40.00    69.44    63.64    50.00    31.11    36.83    25.00    50.93    31.61    41.27    
+K09-017   30.00    72.22    72.73    50.00    28.89    38.17    25.00    47.85    30.89    39.37    
+K09-029   30.00    52.78    45.45    100.00   22.22    28.67    25.00    47.37    24.71    36.04    
+K09-026   40.00    27.78    63.64    50.00    25.56    37.33    25.00    42.60    28.98    35.79    
+K09-025   40.00    38.89    36.36    25.00    27.78    22.67    50.00    36.98    30.69    33.84    
+K09-007   20.00    80.56    72.73    100.00   10.00    16.17    25.00    52.02    14.85    33.44    
+K09-009   30.00    47.22    72.73    50.00    18.89    15.00    50.00    42.85    23.94    33.40    
+K09-020   20.00    61.11    63.64    75.00    8.89     29.17    50.00    43.02    23.19    33.11    
+K09-030   30.00    36.11    72.73    50.00    20.00    31.17    25.00    40.63    24.35    32.49    
+K09-015   30.00    63.89    63.64    50.00    12.22    17.83    25.00    44.82    16.46    30.64    
+K09-028   20.00    33.33    63.64    25.00    2.22     1.50     50.00    29.96    11.56    20.76    
+K09-001   30.00    0.00     100.00   0.00     0.00     0.00     0.00     30.00    0.00     15.00    
+Total VALID: 30 (tampil 30)
+Skor internal tidak dibulatkan sebelum agregasi; tampil 2 desimal.
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: 
+=== Record Tidak Masuk Ranking ===
+Ringkasan: DATA_INCOMPLETE=0, INVALID=0
+(tidak ada record non-VALID)
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: 
+=== Riwayat / Undo ===
+Menu disediakan. Implementasi Stack LIFO manual dilakukan pada tahap 09.
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO - tahap 09)
+0. Keluar
+Pilih: Selesai. List dibersihkan.
