@@ -1,0 +1,24 @@
+WEB_DEMO_URL=NOT VERIFIED
+
+Status: belum di-deploy. GitHub Pages tidak dipublish tanpa persetujuan eksplisit bahwa repository boleh publik dan Pages boleh dipublikasikan.
+
+Lokal:
+- web/index.html
+- docs/index.html (salinan untuk GitHub Pages)
+
+Verifikasi yang sudah dilakukan:
+- Build C++17: PASS (logs/clean_build.log)
+- Test C++17: PASS, 399 assertion, 0 gagal (logs/test_summary.log)
+- Validasi data: PASS (logs/validate_run.log)
+- Paritas logika C++ vs web: PASS (TEST_PARITY.md)
+- Sintaks JS: PASS (logs/web_syntax.log)
+- Render browser sungguhan: NOT RUN (tidak ada browser/headless browser di lingkungan kerja)
+
+Sebelum mengisi URL publik:
+1. Minta dan terima persetujuan eksplisit publikasi.
+2. Audit secret/kredensial/data pribadi.
+3. Deploy Pages.
+4. Buka URL tanpa login dan verifikasi halaman, ranking, pencarian, dan status.
+5. Perbarui file ini dengan URL aktual beserta tanggal dan bukti.
+
+Jika izin/akses diblokir: tulis PUBLISH_BLOCKED atau DEPLOY_BLOCKED, jangan gunakan alternatif berbayar atau bypass kebijakan.

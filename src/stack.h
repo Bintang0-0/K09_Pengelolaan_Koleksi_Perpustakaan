@@ -29,5 +29,6 @@ bool stackPeek(const UndoStack& s, Action& out);
 int stackSize(const UndoStack& s);
 void stackClear(UndoStack& s);
 std::string actionToString(const Action& a);
+bool undoLastAction(Node*& head, UndoStack& s, std::string& message);
 
 #endif

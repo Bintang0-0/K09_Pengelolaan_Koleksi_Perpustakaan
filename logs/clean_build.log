@@ -1,0 +1,45 @@
+=== CLEAN BUILD K09 - 2026-12-16T14:50:44Z ===
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic src/main.cpp src/linked_list.cpp src/algorithms.cpp src/stack.cpp -o src/k09_app
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tools/generate_data.cpp -o tools/generate_data
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tools/validate_data.cpp src/validation.cpp src/linked_list.cpp src/algorithms.cpp -o tools/validate_data
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tools/export_web_data.cpp src/linked_list.cpp -o tools/export_web_data
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tools/test_vectors.cpp src/linked_list.cpp src/algorithms.cpp -o tools/test_vectors
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_linked_list.cpp src/linked_list.cpp -o tests/test_linked_list
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_algorithms.cpp src/linked_list.cpp src/algorithms.cpp -o tests/test_algorithms
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_m1.cpp src/linked_list.cpp src/algorithms.cpp -o tests/test_m1
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_m2.cpp src/linked_list.cpp src/algorithms.cpp -o tests/test_m2
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_integration.cpp src/linked_list.cpp src/algorithms.cpp -o tests/test_integration
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_stack.cpp src/linked_list.cpp src/stack.cpp -o tests/test_stack
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_filehandling.cpp src/linked_list.cpp -o tests/test_filehandling
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_dataset.cpp src/linked_list.cpp src/algorithms.cpp -o tests/test_dataset
+exit=0
+
+$ g++ -std=c++17 -Wall -Wextra -pedantic tests/test_validation.cpp src/validation.cpp src/linked_list.cpp src/algorithms.cpp -o tests/test_validation
+exit=0
+
+CLEAN_BUILD_RESULT=PASS

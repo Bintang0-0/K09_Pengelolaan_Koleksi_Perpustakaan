@@ -1,10 +1,12 @@
 #include "linked_list.h"
 #include "algorithms.h"
+#include "stack.h"
 #include <iostream>
 #include <limits>
 #include <sstream>
 
 static bool inputSelesai = false;
+static UndoStack riwayat;
 
 static void clearInput() {
     std::cin.clear();
@@ -106,10 +108,29 @@ static void menuLoad(Node*& head) {
     std::string path = readLine("Path CSV [default data/dataset_synthetic.csv]: ");
     if (inputSelesai) return;
     if (path.empty()) path = "data/dataset_synthetic.csv";
+    Node* before = copyList(head);
     LoadReport r = loadCsv(path, head, true);
-    std::cout << "Load selesai. Baris data: " << r.totalRows << ", dimuat: " << r.loaded << ", gagal/skip: " << r.failed << "\n";
+    bool unchanged = true;
+    if (before == nullptr && head == nullptr) unchanged = true;
+    else if (before != nullptr && head != nullptr) {
+        Node* a = before;
+        Node* b = head;
+        unchanged = true;
+        while (a != nullptr && b != nullptr) {
+            if (!sameCandidate(a->data, b->data)) { unchanged = false; break; }
+            a = a->next;
+            b = b->next;
+        }
+        if (a != nullptr || b != nullptr) unchanged = false;
+    } else unchanged = false;
+    if (!unchanged) stackClear(riwayat);
+    clearList(before);
+    std::cout << "Load " << (r.loaded > 0 ? "selesai" : "gagal")
+              << ". Baris data: " << r.totalRows << ", dimuat: " << r.loaded << ", gagal/skip: " << r.failed << "\n";
     if (!r.messages.empty()) std::cout << "Detail:\n" << r.messages;
     std::cout << "Jumlah node di linked list: " << countNodes(head) << "\n";
+    if (!stackIsEmpty(riwayat)) std::cout << "Riwayat undo sebelumnya tetap tersimpan.\n";
+    else std::cout << "Riwayat undo kosong.\n";
 }
 
 static void menuAdd(Node*& head) {
@@ -117,6 +138,11 @@ static void menuAdd(Node*& head) {
     if (inputSelesai) return;
     if (c.id.empty()) { std::cout << "ID kosong. Batal.\n"; return; }
     if (idExists(head, c.id)) { std::cout << "Gagal: ID duplikat (" << c.id << ").\n"; return; }
+    Action a;
+    a.type = ActionType::ADD;
+    a.after = c;
+    a.hasAfter = true;
+    if (!stackPush(riwayat, a)) std::cout << "Peringatan: riwayat penuh, aksi tidak dicatat.\n";
     insertBack(head, c);
     std::cout << "Record ditambahkan. Status: " << statusToString(c.status) << ". Total node: " << countNodes(head) << "\n";
 }
@@ -129,8 +155,17 @@ static void menuUpdate(Node* head) {
     std::cout << "Data saat ini:\n"; printNode(n);
     Candidate c = inputCandidate(id);
     if (inputSelesai) return;
-    if (updateById(head, id, c)) std::cout << "Record diperbarui. Status: " << statusToString(c.status) << "\n";
-    else std::cout << "Gagal update.\n";
+    Action a;
+    a.type = ActionType::UPDATE;
+    a.before = n->data;
+    a.hasBefore = true;
+    a.after = c;
+    a.after.id = id;
+    a.hasAfter = true;
+    if (updateById(head, id, c)) {
+        if (!stackPush(riwayat, a)) std::cout << "Peringatan: riwayat penuh, aksi tidak dicatat.\n";
+        std::cout << "Record diperbarui. Status: " << statusToString(c.status) << "\n";
+    } else std::cout << "Gagal update.\n";
 }
 
 static void menuDelete(Node*& head) {
@@ -138,6 +173,11 @@ static void menuDelete(Node*& head) {
     if (inputSelesai) return;
     Candidate deleted;
     if (deleteById(head, id, &deleted)) {
+        Action a;
+        a.type = ActionType::DELETE_REC;
+        a.before = deleted;
+        a.hasBefore = true;
+        if (!stackPush(riwayat, a)) std::cout << "Peringatan: riwayat penuh, aksi tidak dicatat.\n";
         std::cout << "Terhapus: " << deleted.id << " - " << deleted.judul << ". Sisa node: " << countNodes(head) << "\n";
     } else {
         std::cout << "ID tidak ditemukan.\n";
@@ -183,9 +223,33 @@ static void menuExcluded(Node* head) {
     showExcluded(head);
 }
 
-static void menuRiwayat() {
-    std::cout << "\n=== Riwayat / Undo ===\n"
-              << "Menu disediakan. Implementasi Stack LIFO manual dilakukan pada tahap 09.\n";
+static void menuRiwayat(Node*& head) {
+    std::cout << "\n=== Riwayat / Undo (Stack LIFO manual) ===\n"
+              << "Jumlah aksi: " << stackSize(riwayat) << " / " << UndoStack::MAX << "\n";
+    Action top;
+    if (stackPeek(riwayat, top)) std::cout << "Aksi teratas: " << actionToString(top) << "\n";
+    else std::cout << "Aksi teratas: (kosong)\n";
+    std::cout << "1. Lihat seluruh riwayat (atas ke bawah)\n"
+              << "2. Undo aksi terakhir\n"
+              << "3. Bersihkan riwayat\n";
+    int pilih = readInt("Pilih: ");
+    if (inputSelesai) return;
+    if (pilih == 1) {
+        if (stackIsEmpty(riwayat)) { std::cout << "(Riwayat kosong)\n"; return; }
+        for (int i = stackSize(riwayat) - 1; i >= 0; --i) {
+            std::cout << (stackSize(riwayat) - i) << ". " << actionToString(riwayat.items[i]) << "\n";
+        }
+    } else if (pilih == 2) {
+        std::string msg;
+        bool ok = undoLastAction(head, riwayat, msg);
+        std::cout << msg << "\n";
+        if (ok) std::cout << "Total node sekarang: " << countNodes(head) << "\n";
+    } else if (pilih == 3) {
+        stackClear(riwayat);
+        std::cout << "Riwayat dibersihkan.\n";
+    } else {
+        std::cout << "Pilihan tidak dikenal.\n";
+    }
 }
 
 static void menuSave(Node* head) {
@@ -210,12 +274,13 @@ static void showMenu() {
               << "9. Hitung skor & ranking (call stack + selection sort)\n"
               << "10. Tampil skor komponen (VALID)\n"
               << "11. Tampil alasan tidak masuk ranking\n"
-              << "12. Riwayat / undo (stack LIFO - tahap 09)\n"
+              << "12. Riwayat / undo (stack LIFO manual)\n"
               << "0. Keluar\n";
 }
 
 int main() {
     Node* head = nullptr; // pointer head linked list manual
+    stackInit(riwayat);
     bool running = true;
     while (running) {
         showMenu();
@@ -233,7 +298,7 @@ int main() {
             case 9: menuRanking(head); break;
             case 10: menuSkorKomponen(head); break;
             case 11: menuExcluded(head); break;
-            case 12: menuRiwayat(); break;
+            case 12: menuRiwayat(head); break;
             case 0: running = false; break;
             default: std::cout << "Pilihan tidak dikenal.\n"; break;
         }

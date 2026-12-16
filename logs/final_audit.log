@@ -1,0 +1,91 @@
+=== FINAL AUDIT K09 - 2026-12-16T14:51:48Z ===
+
+$ ./tools/validate_data data/dataset_synthetic.csv
+VALIDATE=PASS
+$ sha256sum data/dataset_synthetic.csv
+2a3256b7e633197916bdbbe933ef11addfca63cae4259000fc69538f75a5f4ed  data/dataset_synthetic.csv
+DATA_HASH=PASS
+$ ./tools/export_web_data web/data.js data/dataset_synthetic.csv && cp web/data.js docs/data.js
+OK: wrote 30 records to web/data.js
+EXPORT=PASS
+WEB_COPY=PASS
+WEB_PARITY=PASS
+$ node --check web/app.js && node --check web/data.js
+WEB_SYNTAX=PASS
+$ git diff --check
+WHITESPACE=PASS
+$ secret pattern scan (source/config/docs/README)
+SECRET_SCAN=PASS
+$ PII pattern scan (dataset)
+PII_SCAN=PASS
+$ external URL scan (web + docs copies)
+EXTERNAL_URL=PASS
+$ browser availability
+BROWSER=NONE
+$ git status --short
+ M PROGRESS.md
+ M src/k09_app
+ M src/linked_list.cpp
+ M src/main.cpp
+ M src/stack.cpp
+ M src/stack.h
+ M tests/test_algorithms
+ M tests/test_integration
+ M tests/test_linked_list
+ M tests/test_m1
+ M tests/test_m2
+?? README.md
+?? TEST_PARITY.md
+?? WEB_DEMO_URL.txt
+?? docs/app.js
+?? docs/data.js
+?? docs/demo_guide.md
+?? docs/index.html
+?? docs/laporan_teknis.md
+?? docs/rps_mapping.md
+?? docs/stack_filehandling.md
+?? docs/style.css
+?? docs/test_plan.md
+?? docs/validation_report.md
+?? logs/build_export_web_data.log
+?? logs/build_filehandling.log
+?? logs/build_stack.log
+?? logs/build_test_dataset.log
+?? logs/build_test_validation.log
+?? logs/build_test_vectors.log
+?? logs/build_validate_data.log
+?? logs/clean_build.log
+?? logs/export_web_data.log
+?? logs/final_audit.log
+?? logs/generate_recheck.log
+?? logs/parity_diff.log
+?? logs/smoke_stack.log
+?? logs/smoke_testplan.log
+?? logs/test_dataset.log
+?? logs/test_filehandling.log
+?? logs/test_stack.log
+?? logs/test_summary.log
+?? logs/test_validation.log
+?? logs/test_vectors_cpp.txt
+?? logs/test_vectors_web.txt
+?? logs/validate_run.log
+?? logs/web_syntax.log
+?? src/validation.cpp
+?? src/validation.h
+?? tests/test_dataset
+?? tests/test_dataset.cpp
+?? tests/test_filehandling
+?? tests/test_filehandling.cpp
+?? tests/test_stack
+?? tests/test_stack.cpp
+?? tests/test_validation
+?? tests/test_validation.cpp
+?? tests/web_parity.test.js
+?? tools/export_web_data
+?? tools/export_web_data.cpp
+?? tools/test_vectors
+?? tools/test_vectors.cpp
+?? tools/validate_data
+?? tools/validate_data.cpp
+?? web/
+AUDIT_RESULT=PASS

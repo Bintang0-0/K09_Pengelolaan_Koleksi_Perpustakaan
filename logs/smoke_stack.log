@@ -1,0 +1,154 @@
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih: Path CSV [default data/dataset_synthetic.csv]: Load selesai. Baris data: 30, dimuat: 30, gagal/skip: 0
+Jumlah node di linked list: 30
+Riwayat undo kosong.
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih: ID (mis. K09-031): Judul: Kategori (Buku teks/Referensi/Fiksi/Majalah/Lainnya): Tahun terbit (1900-2026): Eksemplar (>=0): Kondisi fisik (0-4): Frekuensi pinjam (>=0): Tren permintaan (% , boleh negatif): Tingkat kebutuhan (0-4): Record ditambahkan. Status: VALID. Total node: 31
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih: ID yang akan dihapus: Terhapus: K09-030 - Wawasan Sains Edisi Vol 30. Sisa node: 30
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih:
+=== Riwayat / Undo (Stack LIFO manual) ===
+Jumlah aksi: 2 / 100
+Aksi teratas: DELETE(K09-030)
+1. Lihat seluruh riwayat (atas ke bawah)
+2. Undo aksi terakhir
+3. Bersihkan riwayat
+Pilih: 1. DELETE(K09-030)
+2. ADD(K09-031)
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih:
+=== Riwayat / Undo (Stack LIFO manual) ===
+Jumlah aksi: 2 / 100
+Aksi teratas: DELETE(K09-030)
+1. Lihat seluruh riwayat (atas ke bawah)
+2. Undo aksi terakhir
+3. Bersihkan riwayat
+Pilih: Undo berhasil: DELETE(K09-030)
+Total node sekarang: 31
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih:
+=== Riwayat / Undo (Stack LIFO manual) ===
+Jumlah aksi: 1 / 100
+Aksi teratas: ADD(K09-031)
+1. Lihat seluruh riwayat (atas ke bawah)
+2. Undo aksi terakhir
+3. Bersihkan riwayat
+Pilih: Undo berhasil: ADD(K09-031)
+Total node sekarang: 30
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih: Path simpan CSV [default data/output_k09.csv]: Tersimpan ke /tmp/k09_smoke_stack.csv (total 30 record).
+
+=== K09 Pengelolaan Koleksi Perpustakaan ===
+1. Muat CSV (linked list)
+2. Tampilkan semua (traverse)
+3. Tambah record (insert)
+4. Ubah record (update)
+5. Hapus record (delete)
+6. Cari (ID/kategori/judul, linear search)
+7. Simpan CSV
+8. Hitung jumlah node
+9. Hitung skor & ranking (call stack + selection sort)
+10. Tampil skor komponen (VALID)
+11. Tampil alasan tidak masuk ranking
+12. Riwayat / undo (stack LIFO manual)
+0. Keluar
+Pilih: Selesai. List dibersihkan.

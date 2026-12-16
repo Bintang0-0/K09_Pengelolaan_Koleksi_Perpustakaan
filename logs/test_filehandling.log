@@ -1,0 +1,30 @@
+=== Test File Handling Transaksional K09 ===
+[PASS] file tidak ditemukan: 0 loaded
+[PASS] file tidak ditemukan: active utuh
+[PASS] file tidak ditemukan: ada pesan
+[PASS] file kosong: 0 loaded
+[PASS] file kosong: active utuh
+[PASS] file rusak: 0 loaded
+[PASS] file rusak: active utuh
+[PASS] file rusak: failed tercatat
+[PASS] duplikat: 1 loaded
+[PASS] duplikat: 1 failed
+[PASS] duplikat: count 1
+[PASS] duplikat: judul pertama dipertahankan
+[PASS] field kurang: diparse sebagai record
+[PASS] field kurang: status DATA_INCOMPLETE
+[PASS] save round-trip: sukses
+[PASS] round-trip: 2 loaded
+[PASS] round-trip: reversed
+[PASS] round-trip: koma utuh
+[PASS] round-trip: kutip utuh
+[PASS] round-trip: presisi tren A
+[PASS] round-trip: presisi tren B
+[PASS] round-trip: semua field sama
+[PASS] append transaksional: 1 ditambah
+[PASS] append transaksional: count 2
+[PASS] save newline: ditolak
+[PASS] save newline: pesan error
+[PASS] save path invalid: ditolak
+[PASS] save path invalid: pesan error
+=== RESULT: 28 passed, 0 failed ===

@@ -1,0 +1,27 @@
+=== Test Dataset Sintetis & Relasi K09 ===
+[PASS] dataset: 30 baris data
+[PASS] dataset: 30 loaded
+[PASS] dataset: 0 gagal
+[PASS] dataset: 30 node
+[PASS] dataset: ID unik 30
+[PASS] dataset: ID K09-001..K09-030 berurutan
+[PASS] dataset: judul unik 30
+[PASS] dataset: semua status VALID
+[PASS] dataset: semua SYNTHETIC
+[PASS] dataset: semua seed 42
+[PASS] dataset: semua nilai dalam rentang
+[PASS] dataset: kelima kategori hadir
+[PASS] dataset: ada tren negatif valid
+[PASS] boundary bawah: field deterministik
+[PASS] boundary atas: field deterministik
+[PASS] konteks: 30 VALID
+[PASS] konteks: min/max sesuai boundary
+[PASS] skor: dihitung 30
+[PASS] skor: S=0.50*M1+0.50*M2 semua record
+[PASS] skor: semua indikator 0-100
+[PASS] skor: lebih rendah dapat kelangkaan lebih tinggi
+[PASS] skor: tahun lebih baru dapat kebaruan lebih tinggi
+[PASS] skor: frekuensi lebih tinggi dapat skor lebih tinggi
+[PASS] ranking: 30 record VALID
+[PASS] ranking: urutan tie-break konsisten
+=== RESULT: 25 passed, 0 failed ===

@@ -7,6 +7,8 @@
 #include <vector>
 #include <cerrno>
 #include <cstdlib>
+#include <cstdio>
+#include <limits>
 
 static std::string trim(const std::string& s) {
     size_t a = 0, b = s.size();
@@ -114,6 +116,24 @@ bool deleteById(Node*& head, const std::string& id, Candidate* deletedOut) {
     return false;
 }
 
+Node* copyList(Node* head) {
+    Node* result = nullptr;
+    Node* cur = head;
+    while (cur != nullptr) {
+        insertBack(result, cur->data);
+        cur = cur->next;
+    }
+    return result;
+}
+
+bool sameCandidate(const Candidate& a, const Candidate& b) {
+    return a.id == b.id && a.judul == b.judul && a.kategori == b.kategori &&
+           a.tahunTerbit == b.tahunTerbit && a.eksemplar == b.eksemplar &&
+           a.kondisiFisik == b.kondisiFisik && a.frekuensiPinjam == b.frekuensiPinjam &&
+           a.trenPermintaan == b.trenPermintaan && a.tingkatKebutuhan == b.tingkatKebutuhan &&
+           a.status == b.status && a.dataOrigin == b.dataOrigin && a.seed == b.seed;
+}
+
 int countNodes(Node* head) {
     int n = 0;
     Node* cur = head;
@@ -136,6 +156,24 @@ static std::string escapeCsvField(const std::string& s) {
     for (char c : s) { if (c == '"') out += "\"\""; else out += c; }
     out += "\"";
     return out;
+}
+
+static bool hasLineBreak(const std::string& s) {
+    return s.find('\n') != std::string::npos || s.find('\r') != std::string::npos;
+}
+
+static void appendPending(Node*& tail, const Candidate& c) {
+    Node* n = new Node(c);
+    if (tail != nullptr) tail->next = n;
+    tail = n;
+}
+
+static void appendList(Node*& head, Node* other) {
+    if (other == nullptr) return;
+    if (head == nullptr) { head = other; return; }
+    Node* cur = head;
+    while (cur->next != nullptr) cur = cur->next;
+    cur->next = other;
 }
 
 static void validateCandidate(Candidate& c) {
@@ -285,7 +323,8 @@ LoadReport loadCsv(const std::string& path, Node*& head, bool clearFirst) {
         report.failed = 1;
         return report;
     }
-    if (clearFirst) clearList(head);
+    Node* pending = nullptr;
+    Node* pendingTail = nullptr;
     std::string line;
     int lineNo = 0;
     bool headerSkipped = false;
@@ -294,9 +333,8 @@ LoadReport loadCsv(const std::string& path, Node*& head, bool clearFirst) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
         if (trim(line).empty()) continue;
         if (!headerSkipped) {
-            // deteksi header
             if (line.find("id,") == 0 || line.find("id;") == 0) { headerSkipped = true; continue; }
-            headerSkipped = true; // baris pertama bukan header, tetap diproses
+            headerSkipped = true;
         }
         report.totalRows++;
         Candidate c;
@@ -304,29 +342,58 @@ LoadReport loadCsv(const std::string& path, Node*& head, bool clearFirst) {
         if (!parseCandidateLine(line, lineNo, c, err)) {
             report.failed++;
             report.messages += "Baris " + std::to_string(lineNo) + ": GAGAL parse (" + err + ") - record di-skip\n";
-            continue; // jangan masukkan record parsial
+            continue;
         }
-        if (idExists(head, c.id)) {
+        if (idExists(pending, c.id) || (!clearFirst && idExists(head, c.id))) {
             report.failed++;
             report.messages += "Baris " + std::to_string(lineNo) + ": GAGAL ID duplikat (" + c.id + ") - record di-skip\n";
             continue;
         }
-        insertBack(head, c);
+        appendPending(pendingTail, c);
+        if (pending == nullptr) pending = pendingTail;
         report.loaded++;
         if (c.status != Status::VALID) {
             report.messages += "Baris " + std::to_string(lineNo) + ": dimuat sebagai " + statusToString(c.status) + " (" + c.alasanStatus + ")\n";
         }
     }
+    if (in.bad()) {
+        report.messages += "ERROR: gagal membaca file: " + path + "\n";
+        report.failed++;
+        clearList(pending);
+        return report;
+    }
+    if (pending == nullptr) {
+        if (report.totalRows == 0) {
+            report.messages += "ERROR: file kosong atau tanpa baris data: " + path + "\n";
+            report.failed++;
+        } else {
+            report.messages += "ERROR: tidak ada baris yang dapat dimuat; data aktif tidak diubah\n";
+        }
+        return report;
+    }
+    if (clearFirst) {
+        clearList(head);
+        head = pending;
+    } else {
+        appendList(head, pending);
+    }
     return report;
 }
 
 bool saveCsv(const std::string& path, Node* head, std::string& err) {
-    std::ofstream out(path);
-    if (!out.is_open()) { err = "gagal membuka file untuk tulis: " + path; return false; }
+    std::string tmp = path + ".tmp";
+    std::ofstream out(tmp, std::ios::trunc);
+    if (!out.is_open()) { err = "gagal membuka file untuk tulis: " + tmp; return false; }
     out << "id,judul,kategori,tahun_terbit,eksemplar,kondisi_fisik,frekuensi_pinjam,tren_permintaan,tingkat_kebutuhan,status,data_origin,seed\n";
     Node* cur = head;
     while (cur != nullptr) {
         const Candidate& c = cur->data;
+        if (hasLineBreak(c.id) || hasLineBreak(c.judul) || hasLineBreak(c.kategori) || hasLineBreak(c.dataOrigin)) {
+            err = "field teks mengandung newline; tidak dapat ditulis sebagai satu baris CSV";
+            out.close();
+            std::remove(tmp.c_str());
+            return false;
+        }
         out << escapeCsvField(c.id) << ','
             << escapeCsvField(c.judul) << ','
             << escapeCsvField(c.kategori) << ','
@@ -334,12 +401,23 @@ bool saveCsv(const std::string& path, Node* head, std::string& err) {
             << c.eksemplar << ','
             << c.kondisiFisik << ','
             << c.frekuensiPinjam << ','
-            << std::fixed << std::setprecision(1) << c.trenPermintaan << ','
+            << std::setprecision(std::numeric_limits<double>::max_digits10) << c.trenPermintaan << ','
             << c.tingkatKebutuhan << ','
             << statusToString(c.status) << ','
             << escapeCsvField(c.dataOrigin) << ','
             << c.seed << '\n';
         cur = cur->next;
+    }
+    out.close();
+    if (!out) {
+        err = "gagal menulis file: " + tmp;
+        std::remove(tmp.c_str());
+        return false;
+    }
+    if (std::rename(tmp.c_str(), path.c_str()) != 0) {
+        err = "gagal mengganti file CSV: " + path;
+        std::remove(tmp.c_str());
+        return false;
     }
     return true;
 }

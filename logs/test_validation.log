@@ -1,0 +1,30 @@
+=== Test Validator & Sensitivitas K09 ===
+[PASS] dataset valid: hasil akhir
+[PASS] dataset valid: header
+[PASS] dataset valid: 30 baris
+[PASS] dataset valid: 30 ID unik
+[PASS] dataset valid: tanpa error struktural
+[PASS] dataset valid: turunan konsisten
+[PASS] dataset valid: tanpa issue
+[PASS] statistik: 16 indikator
+[PASS] statistik: tiap indikator n=30
+[PASS] statistik: tahun 1990-2026
+[PASS] statistik: eksemplar 1-12
+[PASS] statistik: frekuensi 0-90
+[PASS] statistik: tren -20 sampai 40
+[PASS] statistik: mean/median terisi
+[PASS] frekuensi: 5 kategori berjumlah 30
+[PASS] frekuensi: status VALID 30
+[PASS] relasi: tiga catatan sintetis
+[PASS] sensitivitas: 5 skenario
+[PASS] sensitivitas: baseline top5 sama
+[PASS] sensitivitas: tiap skenario valid
+[PASS] max==min: BENEFIT 50
+[PASS] max==min: COST 50
+[PASS] file rusak: ditolak
+[PASS] file rusak: header benar
+[PASS] file rusak: jumlah baris tercatat
+[PASS] file rusak: duplikat terdeteksi
+[PASS] file rusak: tipe/rentang/kategori/status terdeteksi
+[PASS] file rusak: issue dicatat
+=== RESULT: 28 passed, 0 failed ===

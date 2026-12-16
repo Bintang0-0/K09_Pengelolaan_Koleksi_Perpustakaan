@@ -1,0 +1,9 @@
+vector;V1;K09-002;VALID;m1=85.00;m2=100.00;s=92.50;alasan=-
+vector;V2;K09-001;VALID;m1=30.00;m2=0.00;s=15.00;alasan=-
+vector;V3;K09-018;VALID;m1=76.94;m2=35.49;s=56.22;alasan=-
+vector;V4;X1;INVALID;m1=0.00;m2=0.00;s=0.00;alasan=kategori tidak dikenal
+vector;V5;I1;DATA_INCOMPLETE;m1=0.00;m2=0.00;s=0.00;alasan=field wajib kosong/N/A
+ranking;K09-002,K09-003,K09-006,K09-013,K09-023
+search;id;K09-015;count=1;ids=K09-015
+search;kategori;Referensi;count=3;ids=K09-002,K09-006,K09-018
+search;judul;Ensiklopedia;count=3;ids=K09-002,K09-006,K09-018

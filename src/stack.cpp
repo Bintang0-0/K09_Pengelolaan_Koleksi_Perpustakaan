@@ -1,4 +1,5 @@
 #include "stack.h"
+#include "linked_list.h"
 
 void stackInit(UndoStack& s) { s.top = -1; }
 
@@ -39,4 +40,28 @@ std::string actionToString(const Action& a) {
     }
     std::string id = a.hasAfter ? a.after.id : (a.hasBefore ? a.before.id : "?");
     return t + "(" + id + ")";
+}
+
+bool undoLastAction(Node*& head, UndoStack& s, std::string& message) {
+    Action a;
+    if (!stackPop(s, a)) {
+        message = "Riwayat kosong. Tidak ada aksi untuk di-undo.";
+        return false;
+    }
+    bool ok = false;
+    if (a.type == ActionType::ADD && a.hasAfter) {
+        ok = deleteById(head, a.after.id);
+    } else if (a.type == ActionType::UPDATE && a.hasBefore) {
+        ok = updateById(head, a.before.id, a.before);
+    } else if (a.type == ActionType::DELETE_REC && a.hasBefore) {
+        insertBack(head, a.before);
+        ok = true;
+    }
+    if (!ok) {
+        stackPush(s, a);
+        message = "Undo gagal untuk " + actionToString(a) + "; aksi dikembalikan ke riwayat.";
+        return false;
+    }
+    message = "Undo berhasil: " + actionToString(a);
+    return true;
 }

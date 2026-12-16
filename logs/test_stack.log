@@ -1,0 +1,133 @@
+=== Test Stack LIFO Manual & Undo (K09) ===
+[PASS] init: empty
+[PASS] init: not full
+[PASS] init: size 0
+[PASS] empty: peek false
+[PASS] empty: pop false
+[PASS] push: size 3
+[PASS] push: not empty
+[PASS] peek: teratas C
+[PASS] pop: urutan C,B,A
+[PASS] pop: kembali empty
+[PASS] push capacity 0
+[PASS] push capacity 1
+[PASS] push capacity 2
+[PASS] push capacity 3
+[PASS] push capacity 4
+[PASS] push capacity 5
+[PASS] push capacity 6
+[PASS] push capacity 7
+[PASS] push capacity 8
+[PASS] push capacity 9
+[PASS] push capacity 10
+[PASS] push capacity 11
+[PASS] push capacity 12
+[PASS] push capacity 13
+[PASS] push capacity 14
+[PASS] push capacity 15
+[PASS] push capacity 16
+[PASS] push capacity 17
+[PASS] push capacity 18
+[PASS] push capacity 19
+[PASS] push capacity 20
+[PASS] push capacity 21
+[PASS] push capacity 22
+[PASS] push capacity 23
+[PASS] push capacity 24
+[PASS] push capacity 25
+[PASS] push capacity 26
+[PASS] push capacity 27
+[PASS] push capacity 28
+[PASS] push capacity 29
+[PASS] push capacity 30
+[PASS] push capacity 31
+[PASS] push capacity 32
+[PASS] push capacity 33
+[PASS] push capacity 34
+[PASS] push capacity 35
+[PASS] push capacity 36
+[PASS] push capacity 37
+[PASS] push capacity 38
+[PASS] push capacity 39
+[PASS] push capacity 40
+[PASS] push capacity 41
+[PASS] push capacity 42
+[PASS] push capacity 43
+[PASS] push capacity 44
+[PASS] push capacity 45
+[PASS] push capacity 46
+[PASS] push capacity 47
+[PASS] push capacity 48
+[PASS] push capacity 49
+[PASS] push capacity 50
+[PASS] push capacity 51
+[PASS] push capacity 52
+[PASS] push capacity 53
+[PASS] push capacity 54
+[PASS] push capacity 55
+[PASS] push capacity 56
+[PASS] push capacity 57
+[PASS] push capacity 58
+[PASS] push capacity 59
+[PASS] push capacity 60
+[PASS] push capacity 61
+[PASS] push capacity 62
+[PASS] push capacity 63
+[PASS] push capacity 64
+[PASS] push capacity 65
+[PASS] push capacity 66
+[PASS] push capacity 67
+[PASS] push capacity 68
+[PASS] push capacity 69
+[PASS] push capacity 70
+[PASS] push capacity 71
+[PASS] push capacity 72
+[PASS] push capacity 73
+[PASS] push capacity 74
+[PASS] push capacity 75
+[PASS] push capacity 76
+[PASS] push capacity 77
+[PASS] push capacity 78
+[PASS] push capacity 79
+[PASS] push capacity 80
+[PASS] push capacity 81
+[PASS] push capacity 82
+[PASS] push capacity 83
+[PASS] push capacity 84
+[PASS] push capacity 85
+[PASS] push capacity 86
+[PASS] push capacity 87
+[PASS] push capacity 88
+[PASS] push capacity 89
+[PASS] push capacity 90
+[PASS] push capacity 91
+[PASS] push capacity 92
+[PASS] push capacity 93
+[PASS] push capacity 94
+[PASS] push capacity 95
+[PASS] push capacity 96
+[PASS] push capacity 97
+[PASS] push capacity 98
+[PASS] push capacity 99
+[PASS] overflow: ditolak
+[PASS] overflow: size tetap MAX
+[PASS] overflow: isFull true
+[PASS] clear: empty
+[PASS] actionToString ADD
+[PASS] actionToString UPDATE
+[PASS] actionToString DELETE
+[PASS] undo update: sukses
+[PASS] undo update: data lama kembali
+[PASS] undo update: pesan
+[PASS] undo delete: sukses
+[PASS] undo delete: record kembali
+[PASS] undo add: sukses
+[PASS] undo add: record hilang
+[PASS] LIFO nyata: undo restore A sebelum hapus D
+[PASS] LIFO nyata: A ada
+[PASS] LIFO nyata: D masih ada
+[PASS] LIFO nyata: undo berikutnya hapus D
+[PASS] LIFO nyata: D hilang
+[PASS] undo kosong: gagal aman
+[PASS] undo kosong: pesan
+=== RESULT: 131 passed, 0 failed ===

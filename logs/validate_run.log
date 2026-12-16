@@ -1,0 +1,55 @@
+=== VALIDASI DATA K09 ===
+File: data/dataset_synthetic.csv
+Header: PASS
+Baris data: 30
+ID unik: 30 | duplikat: 0
+Tipe salah: 0 | rentang salah: 0
+Kategori salah: 0 | status bukan VALID: 0
+Origin/seed salah: 0 | turunan tidak konsisten: 0
+max==min: 0 | normalisasi mismatch: 0
+Issues: tidak ada
+
+=== STATISTIK DESKRIPTIF ===
+indikator;n;min;max;mean;median;q1;q3;outlier;id_outlier
+tahun_terbit;30;1990.00;2026.00;2011.43;2011.50;2004.75;2019.00;0;
+eksemplar;30;1.00;12.00;4.97;5.00;4.00;5.75;3;K09-001,K09-002,K09-018
+kondisi_fisik;30;0.00;4.00;2.53;2.50;2.00;3.75;0;
+frekuensi_pinjam;30;0.00;90.00;29.93;31.50;20.75;37.75;1;K09-002
+tren_permintaan;30;-20.00;40.00;2.13;2.55;-2.72;6.88;3;K09-001,K09-002,K09-028
+tingkat_kebutuhan;30;0.00;4.00;1.87;2.00;1.00;2.75;0;
+skor_kategori;30;20.00;100.00;47.33;40.00;30.00;70.00;0;
+skor_kebaruan;30;0.00;100.00;59.54;59.72;40.97;80.56;0;
+skor_kelangkaan;30;0.00;100.00;63.94;63.64;56.82;72.73;3;K09-001,K09-002,K09-018
+skor_kondisi;30;0.00;100.00;63.33;62.50;50.00;93.75;0;
+skor_frekuensi;30;0.00;100.00;33.26;35.00;23.06;41.94;1;K09-002
+skor_tren;30;0.00;100.00;36.89;37.58;28.79;44.79;3;K09-001,K09-002,K09-028
+skor_kebutuhan;30;0.00;100.00;46.67;50.00;25.00;68.75;0;
+m1;30;29.96;92.97;54.66;51.48;43.08;62.83;1;K09-006
+m2;30;0.00;100.00;37.03;36.62;25.78;45.78;1;K09-002
+s;30;15.00;92.50;45.85;45.72;34.32;54.14;1;K09-002
+
+=== FREKUENSI KATEGORI ===
+Buku teks;5
+Fiksi;10
+Lainnya;4
+Majalah;8
+Referensi;3
+=== FREKUENSI STATUS ===
+VALID;30
+
+=== HUBUNGAN SINTETIS (karakteristik data, bukan bukti empiris/kausal) ===
+- freq>=50 (n=1) rata-rata tren=40.00% vs freq<=20 (n=8) rata-rata tren=-9.54%
+- tahun<=2005 (n=8) rata-rata kondisi=1.12 vs tahun>=2015 (n=12) rata-rata kondisi=3.42
+- eksemplar<=2 (n=2) rata-rata kebutuhan=1.00 vs eksemplar>=8 (n=3) rata-rata kebutuhan=3.00
+
+=== SENSITIVITAS WHAT-IF (bobot baseline tidak diubah) ===
+baseline_top5;K09-002,K09-003,K09-006,K09-013,K09-023
+skenario;bobot;top5;top5_berubah;pergeseran_peringkat_maks;mean_s
+baseline;M1=50/20/15/15,M2=50/30/20,final=50/50;K09-002,K09-003,K09-006,K09-013,K09-023;0;0;45.85
+final_M1_70;M1=50/20/15/15,M2=50/30/20,final=70/30;K09-002,K09-006,K09-003,K09-023,K09-013;4;5;49.37
+final_M2_70;M1=50/20/15/15,M2=50/30/20,final=30/70;K09-002,K09-003,K09-013,K09-006,K09-027;3;4;42.32
+M1_kategori_40;M1=40/30/15/15,M2=50/30/20,final=50/50;K09-002,K09-003,K09-006,K09-013,K09-023;0;3;46.46
+M2_tren_40;M1=50/20/15/15,M2=40/40/20,final=50/50;K09-002,K09-003,K09-006,K09-013,K09-023;0;3;46.03
+
+=== HASIL ===
+VALIDATION=PASS

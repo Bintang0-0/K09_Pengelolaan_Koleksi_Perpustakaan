@@ -1,0 +1,6 @@
+=== GENERATOR RECHECK (seed=42) ===
+sha256_before=2a3256b7e633197916bdbbe933ef11addfca63cae4259000fc69538f75a5f4ed
+OK: wrote 30 records to data/dataset_synthetic.csv (seed=42)
+generate_exit=0
+sha256_after=2a3256b7e633197916bdbbe933ef11addfca63cae4259000fc69538f75a5f4ed
+REPRODUCIBILITY=PASS
