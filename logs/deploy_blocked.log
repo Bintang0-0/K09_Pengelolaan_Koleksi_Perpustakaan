@@ -1,0 +1,17 @@
+=== GITHUB PAGES DEPLOY ATTEMPT - 2026-12-16T14:56:00Z ===
+
+Commit/push: PASS
+- 7b3b733 lengkapi tahap 09-12 dan demo web K09
+- 20c810f tambah .nojekyll untuk Pages statis
+
+$ gh api -X POST repos/Bintang0-0/K09_Pengelolaan_Koleksi_Perpustakaan/pages -f source[branch]=main -f source[path]=/docs -f build_type=none
+HTTP/2.0 403 Forbidden
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site","status":"403"}
+
+$ gh api repos/Bintang0-0/K09_Pengelolaan_Koleksi_Perpustakaan/pages
+HTTP/2.0 404 Not Found
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site","status":"404"}
+
+DEPLOY_BLOCKED=Resource not accessible by integration (403); site tidak ditemukan (404).
+Tidak ada token/kredensial yang diminta, ditampilkan, atau disimpan.
+Tidak ada alternatif berbayar atau bypass kebijakan yang dicoba.
