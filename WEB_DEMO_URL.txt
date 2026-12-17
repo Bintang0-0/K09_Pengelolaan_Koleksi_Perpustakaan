@@ -1,27 +1,18 @@
-WEB_DEMO_URL=NOT VERIFIED
-DEPLOY_STATUS=BLOCKED
+WEB_DEMO_URL=https://bintang0-0.github.io/K09_Pengelolaan_Koleksi_Perpustakaan/
+DEPLOY_STATUS=VERIFIED
 
-Status: commit dan push ke `main` sudah berhasil, tetapi GitHub Pages belum ter-deploy. Permintaan API pembuatan Pages ditolak: HTTP 403 `Resource not accessible by integration`; pemeriksaan situs mengembalikan HTTP 404. Lihat `logs/deploy_blocked.log`.
+Verifikasi (2026-12-16, via curl dari workspace):
+- GET https://bintang0-0.github.io/K09_Pengelolaan_Koleksi_Perpustakaan/ -> HTTP 200, HTML berisi judul "K09 - Demo Koleksi Perpustakaan", tabel data/ranking/pencarian, tombol ranking/reset, dan script data.js+app.js.
+- GET https://bintang0-0.github.io/K09_Pengelolaan_Koleksi_Perpustakaan/data.js -> HTTP 200, berisi K09_DATA dengan 30 record (K09-001..K09-030, SYNTHETIC, seed 42).
+- Catatan: verifikasi dilakukan dengan fetch HTTP (curl), bukan render browser/headless browser interaktif.
 
-Lokal:
+Sumber lokal:
 - web/index.html
 - docs/index.html (salinan untuk GitHub Pages)
 
-Verifikasi yang sudah dilakukan:
+Verifikasi lokal sebelumnya:
 - Build C++17: PASS (logs/clean_build.log)
 - Test C++17: PASS, 399 assertion, 0 gagal (logs/test_summary.log)
 - Validasi data: PASS (logs/validate_run.log)
 - Paritas logika C++ vs web: PASS (TEST_PARITY.md)
 - Sintaks JS: PASS (logs/web_syntax.log)
-- Render browser sungguhan: NOT RUN (tidak ada browser/headless browser di lingkungan kerja)
-- Commit/push: PASS (`7b3b733`, `20c810f`)
-- Deploy Pages: BLOCKED (`logs/deploy_blocked.log`)
-
-Sebelum mengisi URL publik:
-1. Minta dan terima persetujuan eksplisit publikasi.
-2. Audit secret/kredensial/data pribadi.
-3. Deploy Pages.
-4. Buka URL tanpa login dan verifikasi halaman, ranking, pencarian, dan status.
-5. Perbarui file ini dengan URL aktual beserta tanggal dan bukti.
-
-Jika izin/akses diblokir: tulis PUBLISH_BLOCKED atau DEPLOY_BLOCKED, jangan gunakan alternatif berbayar atau bypass kebijakan.
